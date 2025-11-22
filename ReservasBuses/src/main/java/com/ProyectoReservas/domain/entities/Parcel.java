@@ -47,12 +47,6 @@ public class Parcel {
     @Column(nullable = false, length = 20)
     private ParcelStatus status = ParcelStatus.CREATED;
 
-    /*@Column(length = 300)
-    private String proofPhotoUrl;
-
-    @Column(length = 10)
-    private String deliveryOtp;*/
-
     @Column(nullable = false)
     private OffsetDateTime createdAt = OffsetDateTime.now();
 }

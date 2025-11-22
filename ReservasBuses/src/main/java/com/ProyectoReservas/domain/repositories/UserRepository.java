@@ -10,33 +10,26 @@ import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, Long> {
 
-    // --- Autenticación y validaciones ---
     boolean existsByEmailIgnoreCase(String email);
 
     Optional<User> findByEmailIgnoreCase(String email);
 
     Optional<User> findByPhone(String phone);
 
-    // --- Rol específico ---
     List<User> findByRole(Role role);
 
-    // Conductores
     @Query("SELECT u FROM User u WHERE u.role = 'DRIVER' AND u.status = 'ACTIVE'")
     List<User> findActiveDrivers();
 
-    // Taquilleros
     @Query("SELECT u FROM User u WHERE u.role = 'CLERK' AND u.status = 'ACTIVE'")
     List<User> findActiveClerks();
 
-    // Despachadores
     @Query("SELECT u FROM User u WHERE u.role = 'DISPATCHER' AND u.status = 'ACTIVE'")
     List<User> findActiveDispatchers();
 
-    // --- Filtrar solo usuarios activos ---
     @Query("SELECT u FROM User u WHERE u.status = 'ACTIVE'")
     List<User> findActiveUsers();
 
-    // --- Búsqueda por nombre (útil para Admin) ---
     @Query("""
         SELECT u 
         FROM User u 

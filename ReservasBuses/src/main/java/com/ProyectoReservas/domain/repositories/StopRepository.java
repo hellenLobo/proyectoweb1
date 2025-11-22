@@ -12,6 +12,7 @@ public interface StopRepository extends JpaRepository<Stop, Long> {
 
     List<Stop> findByRouteIdOrderByPositionAsc(Long routeId);
 
+    // devuelve todas las paradas (Stop) que pertenecen a una ruta específica
     @Query("""
            SELECT s FROM Stop s
            WHERE s.route.id = :routeId

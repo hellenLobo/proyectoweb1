@@ -2,11 +2,16 @@ package com.ProyectoReservas.domain.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
+
 import java.math.BigDecimal;
 
 @Entity
 @Table(name = "baggages")
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Baggage {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
